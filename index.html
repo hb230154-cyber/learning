@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الملكة حتشبسوت التعليمية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fdf6e3;
+        }
+        .pharaonic-gold {
+            background: linear-gradient(45deg, #d4af37, #f9d71c);
+        }
+        .logo-img {
+            height: 45px;
+            width: auto;
+            border-radius: 5px;
+            border: 2px solid #fff;
+        }
+        .hero-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #d4af37;
+            margin: 0 auto 1rem;
+        }
+        .quiz-card { transition: transform 0.2s; }
+        .quiz-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- الشريط العلوي -->
+    <nav class="pharaonic-gold p-3 text-white shadow-lg flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <img src="image_c947be.png" alt="شعار حتشبسوت" class="logo-img">
+            <h1 class="text-xl font-bold hidden sm:block">منصة الملكة حتشبسوت</h1>
+        </div>
+        <div id="nav-links" class="hidden md:flex gap-6 font-bold">
+            <button onclick="showSection('home')" class="hover:text-yellow-900 transition">الرئيسية</button>
+            <button id="nav-student-btn" onclick="showStudentDashboard()" class="hidden hover:text-yellow-900 transition">دروسي واختباراتي</button>
+            <button id="nav-admin-btn" onclick="showAdminDashboard()" class="hidden hover:text-yellow-900 transition">لوحة الإدارة</button>
+        </div>
+        <div id="auth-buttons">
+            <button onclick="showSection('login')" class="bg-white text-yellow-700 px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition shadow-sm">دخول</button>
+        </div>
+        <div id="user-info" class="hidden flex items-center gap-4">
+            <span id="welcome-msg" class="font-bold bg-yellow-800 bg-opacity-20 px-3 py-1 rounded-full"></span>
+            <button onclick="logout()" class="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700 transition">خروج</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-8 p-4">
+        
+        <!-- القسم الرئيسي -->
+        <section id="home-section" class="text-center">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border-4 border-yellow-500 max-w-4xl mx-auto">
+                <img src="image_c947be.png" alt="الملكة حتشبسوت" class="hero-img shadow-lg">
+                <h2 class="text-3xl font-bold text-yellow-800 mb-4">مرحباً بكم في أكاديمية التاريخ المصري</h2>
+                <p class="text-gray-600 mb-6 text-lg leading-relaxed">منصة تعليمية تفاعلية برعاية "الملكة حتشبسوت" لدراسة أسرار الحضارة المصرية القديمة.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-yellow-50 rounded-xl border border-yellow-200">
+                        <i class="fas fa-play-circle text-4xl text-yellow-600 mb-2"></i>
+                        <h3 class="font-bold">دروس فيديو</h3>
+                    </div>
+                    <div class="p-6 bg-yellow-50 rounded-xl border border-yellow-200">
+                        <i class="fas fa-tasks text-4xl text-yellow-600 mb-2"></i>
+                        <h3 class="font-bold">اختبارات دورية</h3>
+                    </div>
+                    <div class="p-6 bg-yellow-50 rounded-xl border border-yellow-200">
+                        <i class="fas fa-award text-4xl text-yellow-600 mb-2"></i>
+                        <h3 class="font-bold">نظام تقييم</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تسجيل الدخول -->
+        <section id="login-section" class="hidden max-w-md mx-auto bg-white p-8 rounded-xl shadow-2xl border">
+            <div class="text-center mb-6">
+                <img src="image_c947be.png" alt="Logo" class="w-20 h-20 rounded-full mx-auto mb-2 border-2 border-yellow-500">
+                <h2 class="text-2xl font-bold">تسجيل الدخول</h2>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="username" placeholder="اسم المستخدم" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none">
+                <input type="password" id="password" placeholder="كلمة المرور" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none">
+                <button onclick="login()" class="w-full pharaonic-gold text-white p-3 rounded-lg font-bold shadow-md hover:opacity-90 transition">دخول للمنصة</button>
+            </div>
+        </section>
+
+        <!-- لوحة الطالب -->
+        <section id="student-section" class="hidden space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold mb-4 border-r-4 border-yellow-500 pr-3">المحاضرات المرئية</h2>
+                <div id="video-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold mb-4 border-r-4 border-blue-500 pr-3">الاختبارات المتاحة</h2>
+                <div id="quiz-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- عرض الاختبار -->
+        <section id="quiz-view-section" class="hidden max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg border">
+            <div id="quiz-content"></div>
+        </section>
+
+        <!-- لوحة الإدارة -->
+        <section id="admin-section" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow border border-yellow-500">
+                        <h3 class="font-bold text-lg mb-4 text-yellow-800">إضافة درس فيديو</h3>
+                        <input type="text" id="v-title" placeholder="عنوان الدرس" class="w-full p-2 border rounded mb-2">
+                        <input type="text" id="v-url" placeholder="رابط يوتيوب" class="w-full p-2 border rounded mb-2">
+                        <button onclick="addVideo()" class="w-full bg-yellow-600 text-white p-2 rounded font-bold">نشر الدرس</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-blue-500">
+                        <h3 class="font-bold text-lg mb-4 text-blue-800">تسجيل طالب جديد</h3>
+                        <input type="text" id="s-name" placeholder="اسم الطالب" class="w-full p-2 border rounded mb-2">
+                        <input type="password" id="s-pass" placeholder="كلمة المرور" class="w-full p-2 border rounded mb-2">
+                        <button onclick="addStudent()" class="w-full bg-blue-600 text-white p-2 rounded font-bold">إنشاء حساب</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-green-500">
+                        <h3 class="font-bold text-lg mb-4 text-green-800">إضافة سؤال</h3>
+                        <textarea id="q-text" placeholder="نص السؤال" class="w-full p-2 border rounded mb-2"></textarea>
+                        <input type="text" id="q-opt1" placeholder="خيار 1" class="w-full p-2 border rounded mb-1">
+                        <input type="text" id="q-opt2" placeholder="خيار 2" class="w-full p-2 border rounded mb-1">
+                        <input type="text" id="q-opt3" placeholder="خيار 3" class="w-full p-2 border rounded mb-2">
+                        <select id="q-correct" class="w-full p-2 border rounded mb-2 text-sm">
+                            <option value="0">خيار 1 صح</option>
+                            <option value="1">خيار 2 صح</option>
+                            <option value="2">خيار 3 صح</option>
+                        </select>
+                        <button onclick="addQuestion()" class="w-full bg-green-600 text-white p-2 rounded font-bold">حفظ السؤال</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow border">
+                    <h3 class="font-bold text-xl mb-4">إدارة المحتوى</h3>
+                    <div id="admin-students-list" class="mb-4 space-y-2"></div>
+                    <div id="admin-videos-list" class="mb-4 space-y-2"></div>
+                    <div id="admin-questions-list" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    let currentUser = null;
+    let videos = JSON.parse(localStorage.getItem('h_videos')) || [];
+    let students = JSON.parse(localStorage.getItem('h_students')) || [];
+    let questions = JSON.parse(localStorage.getItem('h_questions')) || [];
+    let scores = JSON.parse(localStorage.getItem('h_scores')) || {};
+
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id + '-section').classList.remove('hidden');
+    }
+
+    function login() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        if(u === 'admin' && p === '123') {
+            currentUser = { role: 'admin', name: 'المدير' };
+            showAdminDashboard();
+        } else {
+            const s = students.find(x => x.name === u && x.pass === p);
+            if(s) { currentUser = { role: 'student', name: u }; showStudentDashboard(); }
+            else alert('بيانات الدخول غير صحيحة!');
+        }
+        updateUI();
+    }
+
+    function logout() { currentUser = null; showSection('home'); updateUI(); }
+
+    function updateUI() {
+        document.getElementById('auth-buttons').classList.toggle('hidden', !!currentUser);
+        document.getElementById('user-info').classList.toggle('hidden', !currentUser);
+        if(currentUser) {
+            document.getElementById('welcome-msg').innerText = currentUser.name;
+            document.getElementById('nav-admin-btn').classList.toggle('hidden', currentUser.role !== 'admin');
+            document.getElementById('nav-student-btn').classList.toggle('hidden', currentUser.role !== 'student');
+        }
+    }
+
+    function addVideo() {
+        let url = document.getElementById('v-url').value;
+        if(url.includes('watch?v=')) url = url.replace('watch?v=', 'embed/');
+        videos.push({title: document.getElementById('v-title').value, url});
+        localStorage.setItem('h_videos', JSON.stringify(videos));
+        renderAdminLists();
+        alert('تمت إضافة الفيديو');
+    }
+
+    function addStudent() {
+        students.push({name: document.getElementById('s-name').value, pass: document.getElementById('s-pass').value});
+        localStorage.setItem('h_students', JSON.stringify(students));
+        renderAdminLists();
+        alert('تم تسجيل الطالب');
+    }
+
+    function addQuestion() {
+        questions.push({
+            text: document.getElementById('q-text').value,
+            options: [document.getElementById('q-opt1').value, document.getElementById('q-opt2').value, document.getElementById('q-opt3').value],
+            correct: parseInt(document.getElementById('q-correct').value)
+        });
+        localStorage.setItem('h_questions', JSON.stringify(questions));
+        renderAdminLists();
+        alert('تم حفظ السؤال');
+    }
+
+    function renderAdminLists() {
+        document.getElementById('admin-students-list').innerHTML = '<b>الطلاب:</b> ' + students.map((s,i) => `<div class="p-1 border text-sm flex justify-between">${s.name} <button onclick="del('s',${i})" class="text-red-500">حذف</button></div>`).join('');
+        document.getElementById('admin-videos-list').innerHTML = '<b>الفيديوهات:</b> ' + videos.map((v,i) => `<div class="p-1 border text-sm flex justify-between">${v.title} <button onclick="del('v',${i})" class="text-red-500">حذف</button></div>`).join('');
+        document.getElementById('admin-questions-list').innerHTML = '<b>الأسئلة:</b> ' + questions.map((q,i) => `<div class="p-1 border text-sm flex justify-between">${q.text} <button onclick="del('q',${i})" class="text-red-500">حذف</button></div>`).join('');
+    }
+
+    function del(t,i) {
+        if(t==='s') students.splice(i,1); else if(t==='v') videos.splice(i,1); else questions.splice(i,1);
+        localStorage.setItem('h_students', JSON.stringify(students));
+        localStorage.setItem('h_videos', JSON.stringify(videos));
+        localStorage.setItem('h_questions', JSON.stringify(questions));
+        renderAdminLists();
+    }
+
+    function showAdminDashboard() { showSection('admin'); renderAdminLists(); }
+    
+    function showStudentDashboard() {
+        showSection('student');
+        document.getElementById('video-list').innerHTML = videos.map(v => `<div class="bg-white rounded p-2 shadow"><iframe class="w-full aspect-video" src="${v.url}"></iframe><p class="font-bold p-2">${v.title}</p></div>`).join('');
+        const score = scores[currentUser.name];
+        document.getElementById('quiz-list').innerHTML = `<div class="bg-white p-4 rounded shadow border-t-4 border-blue-500 text-center">${score !== undefined ? 'درجتك في الاختبار: ' + score : '<button onclick="startQuiz()" class="bg-blue-600 text-white p-2 px-6 rounded font-bold">ابدأ الاختبار</button>'}</div>`;
+    }
+
+    function startQuiz() { 
+        if(questions.length === 0) return alert('لا توجد أسئلة حالياً');
+        showSection('quiz-view'); 
+        renderQ(0, 0); 
+    }
+
+    function renderQ(idx, score) {
+        if(idx >= questions.length) {
+            scores[currentUser.name] = score;
+            localStorage.setItem('h_scores', JSON.stringify(scores));
+            alert('انتهى الاختبار! درجتك: ' + score);
+            showStudentDashboard();
+            return;
+        }
+        const q = questions[idx];
+        document.getElementById('quiz-content').innerHTML = `
+            <p class="text-xs text-gray-400 mb-2">سؤال ${idx+1} من ${questions.length}</p>
+            <h3 class="font-bold text-xl mb-6">${q.text}</h3>` + 
+            q.options.map((o,i) => `<button onclick="renderQ(${idx+1}, ${score + (i===q.correct?1:0)})" class="block w-full text-right p-3 border mb-3 rounded-lg hover:bg-yellow-50 transition">${o}</button>`).join('');
+    }
+</script>
+</body>
+</html>
